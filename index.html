@@ -2,25 +2,51 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Math & Science Quiz</title>
+  <title>Quiz App</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="container">
-    <h1>Math & Science Quiz</h1>
 
-    <div id="quizBox">
-      <p id="question"></p>
-      <div id="options"></div>
-      <button id="nextBtn" onclick="nextQuestion()">Next</button>
-    </div>
+<div class="container">
+  <h1>Quiz App</h1>
 
-    <div id="resultBox" style="display:none;">
-      <h2>Your Score: <span id="score"></span> / <span id="total"></span></h2>
-      <button onclick="restartQuiz()">Restart Quiz</button>
-    </div>
+  <!-- LOGIN -->
+  <div id="loginBox">
+    <input type="text" id="username" placeholder="Enter your name"><br><br>
+
+    <select id="subject">
+      <option value="electronics">Electronics</option>
+      <option value="comm">Communication</option>
+      <option value="circuit">Circuit</option>
+      <option value="programming">Programming</option>
+      <option value="digital">Digital</option>
+    </select><br><br>
+
+    <button id="startBtn">Start Quiz</button>
   </div>
 
-  <script src="script.js"></script>
+  <!-- QUIZ -->
+  <div id="quizBox" class="hidden">
+    <p id="timer"></p>
+    <p id="question">Question here</p>
+    <div id="choices"></div>
+  </div>
+
+  <!-- RESULT -->
+  <div id="resultBox" class="hidden">
+    <h2 id="scoreText"></h2>
+    <button id="restartBtn">Restart</button>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+
+<script>
+  // ✅ FIX: safer event listeners (prevents click issues)
+  document.getElementById("startBtn").addEventListener("click", startQuiz);
+  document.getElementById("restartBtn").addEventListener("click", restartQuiz);
+</script>
+
 </body>
 </html>
